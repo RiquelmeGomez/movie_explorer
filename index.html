@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>🎬 Movie Explorer | Riquelme Gómez</title>
+
+    <link rel="stylesheet" href="styles.css">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+
+<body>
+
+
+<header>
+
+    <h1>
+
+        <i class="fa-solid fa-film"></i>
+        <span id="txtTitulo">Movie Explorer</span> - Riquelme Gómez
+
+    </h1>
+
+
+    <p class="subtitulo" id="txtSubtitulo">
+
+        Consumiendo la API de The Movie Database (TMDB)
+
+    </p>
+
+
+</header>
+
+
+
+
+
+<section class="search-container">
+
+
+    <input
+    type="text"
+    id="searchInput"
+    placeholder="Buscar película...">
+
+
+
+    <select id="categorySelect">
+
+        <option value="">🎭 Todas las categorías</option>
+
+    </select>
+
+
+
+    <button id="btnIdioma">
+
+        <span id="txtIdiomaActual" class="idioma-actual">Idioma: Español</span>
+
+        <span id="txtTraducirA" class="idioma-accion">Traducir a: Inglés</span>
+
+    </button>
+
+
+
+</section>
+
+
+
+
+
+
+<section class="contador">
+
+
+    ❤️ <span id="txtFavoritos">Favoritos de la sesión:</span>
+
+    <span id="contadorFavoritos">
+        0
+    </span>
+
+
+</section>
+
+
+
+<section id="estadoServicios" class="estado-servicios"></section>
+
+
+
+
+
+
+<div id="spinner">
+
+
+    <div class="loader"></div>
+
+
+    <p id="txtCargando">
+        Cargando películas...
+    </p>
+
+
+</div>
+
+
+
+
+
+
+
+<main>
+
+    <div id="movies" class="grid"></div>
+
+</main>
+
+
+
+
+
+
+
+
+
+<!-- MODAL -->
+
+<div id="modal" class="modal">
+
+
+    <div class="modal-content">
+
+
+        <span id="cerrarModal" class="close">
+
+            &times;
+
+        </span>
+
+
+
+        <div class="modal-body">
+
+
+            <img
+            id="modalPoster"
+            src=""
+            alt="Poster">
+
+
+
+
+
+            <div class="modal-info">
+
+
+                <h2 id="modalTitulo"></h2>
+
+
+                <p id="modalFecha"></p>
+
+
+                <p id="modalIdioma"></p>
+
+
+                <p id="modalCalificacion"></p>
+
+
+                <p id="modalPopularidad"></p>
+
+
+                <p id="modalDescripcion"></p>
+
+
+            </div>
+
+
+
+        </div>
+
+
+
+    </div>
+
+
+
+</div>
+
+
+
+
+
+
+
+<div id="sinResultados" class="sin-resultados">
+
+    <span id="txtSinResultados">No se encontraron películas.</span>
+
+</div>
+
+
+
+
+
+
+
+<script type="module" src="./src/main.js"></script>
+
+
+</body>
+
+
+</html>
