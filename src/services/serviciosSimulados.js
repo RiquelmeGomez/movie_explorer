@@ -14,8 +14,8 @@
 // desde la consola: cambia el valor y recarga.
 
 
-export const PROBABILIDAD_FALLO = 1; // 40% de probabilidad de error simulado
-
+export const PROBABILIDAD_FALLO = 1; // (0.4) 40% de probabilidad de error simulado
+                                     //Luego lo pase a (1) 100% de probabilidad del error simulado
 
 function esperar(ms){
 
