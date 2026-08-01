@@ -1,0 +1,16 @@
+{
+  "name": "movie-explorer",
+  "version": "1.0.0",
+  "description": "Cartelera de peliculas - TypeScript + ESM + DTO/Mapper",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "npx serve ."
+  },
+  "keywords": [],
+  "author": "Riquelme Gómez",
+  "license": "ISC",
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
+}

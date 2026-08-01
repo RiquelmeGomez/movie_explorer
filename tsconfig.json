@@ -1,0 +1,32 @@
+{
+  "compilerOptions": {
+
+    /* ---- Requisito del laboratorio: directivas de restricción obligatorias ---- */
+    "strict": true,
+    "noImplicitAny": true,
+    "noEmitOnError": true,
+
+    /* ---- Entorno de ejecución: navegador con ES Modules nativos ---- */
+    "target": "ES2020",
+    "module": "ES2020",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2020", "DOM"],
+
+    /* ---- Layout de archivos ---- */
+    "rootDir": "./src",
+    "outDir": "./dist",
+
+    /* ---- Calidad / interoperabilidad ---- */
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+
+    /* ---- Salidas ---- */
+    "sourceMap": true,
+    "declaration": false
+
+  },
+  "include": ["src/**/*.ts"],
+  "exclude": ["node_modules", "dist"]
+}
