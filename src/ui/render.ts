@@ -32,13 +32,13 @@ export function renderPeliculas(lista: Movie[], idiomaUI: IdiomaUI): void {
     contenedor.style.display = "grid";
 
 
-    lista.forEach((pelicula, index) => {
+    lista.forEach((pelicula) => {
 
         const card = document.createElement("div");
 
         card.className = "card";
 
-        card.dataset.index = String(index);
+        card.dataset.movieId = String(pelicula.id);
 
         const favorito = esFavorito(pelicula.id);
 

@@ -28,11 +28,17 @@ import {
 import {
     getIdiomaActual, getIdiomaUI, alternarIdioma,
     getCategoriaActual, setCategoriaActual,
-    getPeliculasActuales, setPeliculasActuales,
+    getPeliculaActual, setPeliculasActuales,
     alternarFavorito
 } from "./state/appState.js";
 
 import { Movie } from "./entities/movie.entities.js";
+
+import { Documentary, Series } from "./entities/audiovisual.entities.js";
+
+import { DataCatalogManager } from "./repositories/data-catalog.manager.js";
+
+import { catalogoDocumentales, catalogoSeries } from "./state/mediaCatalogs.js";
 
 
 // -----------------------------------------
@@ -45,6 +51,14 @@ declare global {
     interface Window {
 
         __filtroPeliculas: FiltroPeliculas<Movie>;
+
+        __catalogosPolimorficos: {
+
+            series: DataCatalogManager<Series>;
+
+            documentales: DataCatalogManager<Documentary>;
+
+        };
 
     }
 
@@ -356,9 +370,9 @@ contenedor.addEventListener("click", (event: MouseEvent) => {
 
     if(!tarjeta) return;
 
-    const indice = Number(tarjeta.dataset.index);
+    const idPelicula = Number(tarjeta.dataset.movieId);
 
-    const pelicula: Movie | undefined = getPeliculasActuales()[indice];
+    const pelicula: Movie | undefined = getPeliculaActual({ id: idPelicula });
 
     if(!pelicula) return;
 
@@ -460,3 +474,11 @@ console.log("✅ Movie Explorer (TypeScript + ESM + DTO/Mapper) iniciado correct
 // > window.__filtroPeliculas.tamañoCache()
 
 window.__filtroPeliculas = filtroPeliculas;
+
+window.__catalogosPolimorficos = {
+
+    series: catalogoSeries,
+
+    documentales: catalogoDocumentales,
+
+};

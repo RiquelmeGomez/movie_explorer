@@ -21,9 +21,17 @@ export async function obtenerCatalogo(url: string): Promise<Movie[]> {
 
     }
 
-    const datos: CatalogResponseDTO = await respuesta.json();
+    const datos: unknown = await respuesta.json();
 
-    return mapMoviesDtoToEntity(datos.results ?? []);
+    if(typeof datos !== "object" || datos === null){
+
+        return [];
+
+    }
+
+    const respuestaCatalogo: CatalogResponseDTO = datos;
+
+    return mapMoviesDtoToEntity(respuestaCatalogo.results);
 
 }
 
@@ -38,8 +46,16 @@ export async function obtenerGeneros(url: string): Promise<Genero[]> {
 
     }
 
-    const datos: RespuestaGenerosDTO = await respuesta.json();
+    const datos: unknown = await respuesta.json();
 
-    return mapGenerosDtoAEntidad(datos.genres ?? []);
+    if(typeof datos !== "object" || datos === null){
+
+        return [];
+
+    }
+
+    const respuestaGeneros: RespuestaGenerosDTO = datos;
+
+    return mapGenerosDtoAEntidad(respuestaGeneros.genres);
 
 }
