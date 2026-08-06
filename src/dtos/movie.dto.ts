@@ -4,45 +4,50 @@
 // Representa exactamente los campos que llegan del backend,
 // sin sanear. Nunca se usa directamente en la UI.
 
-export interface MovieDTO {
+interface CompleteMovieDTO {
 
-    id: number;
+    id: unknown;
 
-    title: string;
+    title: unknown;
 
-    poster_path: string | null;
+    poster_path: unknown;
 
-    release_date: string;
+    release_date: unknown;
 
-    vote_average: number;
+    vote_average: unknown;
 
-    popularity: number;
+    popularity: unknown;
 
-    overview: string;
+    overview: unknown;
 
-    original_language: string;
+    original_language: unknown;
+
+    genre_ids: unknown;
 
 }
 
 
+export type MovieDTO = Partial<CompleteMovieDTO>;
+
+
 export interface CatalogResponseDTO {
 
-    results: MovieDTO[];
+    results?: unknown;
 
 }
 
 
 export interface GeneroDTO {
 
-    id: number;
+    id?: unknown;
 
-    name: string;
+    name?: unknown;
 
 }
 
 
 export interface RespuestaGenerosDTO {
 
-    genres: GeneroDTO[];
+    genres?: unknown;
 
 }

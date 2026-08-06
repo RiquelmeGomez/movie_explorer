@@ -2,7 +2,9 @@
 // ESTADO COMPARTIDO DE LA APLICACIÓN
 // =========================================
 
-import { Movie } from "../entities/movie.entities.js";
+import { Movie, MovieIdentifier } from "../entities/movie.entities.js";
+
+import { DataCatalogManager } from "../repositories/data-catalog.manager.js";
 
 
 export type IdiomaUI = "es" | "en";
@@ -16,7 +18,7 @@ let idiomaUI: IdiomaUI = "es";
 
 let categoriaActual: string = "";
 
-let peliculasActuales: Movie[] = [];
+const catalogoPeliculas = new DataCatalogManager<Movie>();
 
 const favoritosIds = new Set<number>();
 
@@ -71,13 +73,20 @@ export function setCategoriaActual(idGenero: string): void {
 
 export function getPeliculasActuales(): Movie[] {
 
-    return peliculasActuales;
+    return catalogoPeliculas.obtenerTodos();
 
 }
 
 export function setPeliculasActuales(lista: Movie[]): void {
 
-    peliculasActuales = lista;
+    catalogoPeliculas.reemplazarTodos(lista);
+
+}
+
+
+export function getPeliculaActual(identificador: MovieIdentifier): Movie | undefined {
+
+    return catalogoPeliculas.buscarPorIdentificador(identificador);
 
 }
 

@@ -20,7 +20,14 @@ export interface Movie {
 
     idiomaOriginal: string;
 
+    generoIds: number[];
+
 }
+
+
+export type NewMovie = Omit<Movie, "id">;
+
+export type MovieIdentifier = Pick<Movie, "id">;
 
 
 export interface Genero {
